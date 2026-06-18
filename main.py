@@ -14,6 +14,7 @@ class ComponenteSchema(BaseModel):
     categoria: str = Field(
         ..., description="Categoria do item (ex: Atuadores, Microcontroladores)"
     )
+    estado_conservacao: str = Field(..., min_length=2, description="Estado de conservação do componente")
 
 
 # 3. Nosso "Banco de Dados" temporário em memória
@@ -23,14 +24,23 @@ estoque_laboratorio = [
         "nome": "Arduino Sensor Shield",
         "quantidade": 15,
         "categoria": "Placasde Expansão",
+        "estado_conservacao": "Bom",
     },
     {
         "id": 2,
         "nome": "Micro Servo Motor SG90",
         "quantidade": 42,
         "categoria": "Atuadores",
+        "estado_conservacao": "Excelente",
     },
-    {"id": 3, "nome": "Esteira em Acrílico", "quantidade": 2, "categoria": "Mecânica"},
+    {
+        "id": 3,
+        "nome": "Esteira em Acrílico",
+        "quantidade": 2, 
+        "categoria": "Mecânica",
+        "estado_conservacao": "Regular",
+    },
+    
 ]
 
 
@@ -77,6 +87,7 @@ def atualizar_componente(componente_id: int, dados_atualizados: ComponenteSchema
             item["nome"] = dados_atualizados.nome
             item["quantidade"] = dados_atualizados.quantidade
             item["categoria"] = dados_atualizados.categoria
+            item["estado_conservacao"] = dados_atualizados.estado_conservacao
         return {"mensagem": "Componente atualizado com sucesso!", "componente": item}
 
         raise HTTPException(
